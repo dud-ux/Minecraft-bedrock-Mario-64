@@ -1,3 +1,18 @@
+name: Build
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools ndk;28.2.13676358'
+
       - name: Build packages
         shell: pwsh
         run: |
@@ -8,3 +23,9 @@
           }
           Set-Location $s.Directory.Parent
           & $s.FullName -Abi all
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: levipack
+          path: '**/*.levipack'
+          if-no-files-found: error
